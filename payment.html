@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | CineBook</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/payment.css">
+</head>
+
+<body>
+
+    <div class="page-transition">
+        <div class="loader"></div>
+    </div>
+
+    <header class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-red)">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+                Cine<span>Book</span>
+            </a>
+            <button class="mobile-menu-btn"><i>&#9776;</i></button>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="movies.html" class="nav-link">Movies</a>
+                <a href="theatres.html" class="nav-link">Theatres</a>
+                <a href="offers.html" class="nav-link">Offers</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="payment-section">
+        <div class="container">
+            <div class="step-indicator" style="max-width: 600px; margin: 0 auto 3rem;">
+                <div class="step completed">1</div>
+                <div class="step completed">2</div>
+                <div class="step active">3</div>
+                <div class="step">4</div>
+            </div>
+
+            <div class="payment-layout">
+                <!-- Left: Form -->
+                <div class="glass-panel payment-form-card">
+                    <h2 style="margin-bottom: 2rem;">Payment Details</h2>
+
+                    <div class="payment-methods-grid"
+                        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                        <button class="method-btn active" data-method="card">
+                            <span class="method-icon">💳</span>
+                            <span class="method-name">Card</span>
+                        </button>
+                        <button class="method-btn" data-method="upi">
+                            <span class="method-icon">📱</span>
+                            <span class="method-name">UPI</span>
+                        </button>
+                        <button class="method-btn" data-method="wallet">
+                            <span class="method-icon">👛</span>
+                            <span class="method-name">Wallet</span>
+                        </button>
+                    </div>
+
+                    <div id="card-payment-view" class="payment-view">
+                        <div class="payment-card-visual">
+                            <div class="card-chip"></div>
+                            <div class="card-number-large" id="viz-card-number">#### #### #### ####</div>
+                            <div class="card-holder-info">
+                                <div>
+                                    <div style="font-size: 0.6rem; opacity: 0.6;">Card Holder</div>
+                                    <div id="viz-card-name">YOUR NAME</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-size: 0.6rem; opacity: 0.6;">Expires</div>
+                                    <div id="viz-card-expiry">MM/YY</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="payment-form">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" id="card-name" class="form-control" placeholder="John Doe">
+                                <p class="error-message">Please enter your name</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" id="card-email" class="form-control" placeholder="john@example.com">
+                                <p class="error-message">Enter a valid email address</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Card Number</label>
+                                <input type="text" id="card-number" class="form-control"
+                                    placeholder="0000 0000 0000 0000">
+                                <p class="error-message">Invalid card number (16 digits required)</p>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label class="form-label">Expiry (MM/YY)</label>
+                                    <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY">
+                                    <p class="error-message">Invalid expiry</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">CVV</label>
+                                    <input type="password" id="card-cvv" class="form-control" placeholder="***">
+                                    <p class="error-message">3-4 digits</p>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary pay-btn"
+                                style="width: 100%; margin-top: 1rem; padding: 1.2rem;">
+                                Securely Pay Now
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="upi-payment-view" class="payment-view" style="display: none;">
+                        <div style="text-align: center; padding: 2rem;">
+                            <div style="font-size: 4rem; margin-bottom: 2rem;">📱</div>
+                            <h3>UPI Payment</h3>
+                            <p style="color:var(--text-muted); margin-bottom: 2rem;">Enter your VPA / UPI ID to proceed
+                            </p>
+                            <div class="form-group">
+                                <input type="text" id="upi-id" class="form-control" placeholder="username@upi"
+                                    style="text-align: center; font-size: 1.2rem; padding: 1rem;">
+                            </div>
+                            <button class="btn btn-primary pay-btn" onclick="processPayment('upi')"
+                                style="width: 100%; padding: 1.2rem;">Verify & Pay</button>
+                        </div>
+                    </div>
+
+                    <div id="wallet-payment-view" class="payment-view" style="display: none;">
+                        <div style="text-align: center; padding: 2rem;">
+                            <div style="font-size: 4rem; margin-bottom: 2rem;">👛</div>
+                            <h3>Digital Wallet</h3>
+                            <p style="color:var(--text-muted); margin-bottom: 2rem;">Choose your preferred wallet</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                                <button class="btn btn-outline" style="padding: 1rem;">Paytm</button>
+                                <button class="btn btn-outline" style="padding: 1rem;">PhonePe</button>
+                            </div>
+                            <button class="btn btn-primary pay-btn" onclick="processPayment('wallet')"
+                                style="width: 100%; padding: 1.2rem;">Link & Pay</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Summary -->
+                <div class="glass-panel order-summary-card">
+                    <h3
+                        style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.5rem;">
+                        Booking Summary</h3>
+                    <div id="order-summary-content">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <div
+                        style="margin-top: 2rem; padding: 1rem; background: rgba(229, 9, 20, 0.05); border-radius: 8px; border: 1px dashed var(--primary-red);">
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                style="vertical-align: middle; margin-right: 5px; color: var(--primary-red)">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            Tickets will be sent to your email after successful payment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">CINEBOOK</div>
+            <p class="footer-text">&copy; 2026 CineBook Enterprises. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+
+</html>

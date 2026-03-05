@@ -1,0 +1,48 @@
+{
+  "movies": [
+    {
+      "id": "m1",
+      "title": "Cosmic Genesis",
+      "genre": "Sci-Fi / Action",
+      "duration": "2h 15m",
+      "rating": "4.8/5",
+      "format": "IMAX 3D",
+      "description": "A thrilling journey through the uncharted territories of the cosmos, where a group of explorers must find a new home for humanity.",
+      "poster": "images/movies/movie1.png",
+      "banner": "images/banner.png"
+    },
+    {
+      "id": "m2",
+      "title": "Neon Nights",
+      "genre": "Cyberpunk / Thriller",
+      "duration": "1h 58m",
+      "rating": "4.5/5",
+      "format": "4DX",
+      "description": "In a futuristic metropolis, an underground hacker uncovers a conspiracy that threatens the very fabric of society.",
+      "poster": "images/movies/movie2.png",
+      "banner": "images/banner.png"
+    },
+    {
+      "id": "m3",
+      "title": "Echoes of Time",
+      "genre": "Drama / Romance",
+      "duration": "2h 30m",
+      "rating": "4.9/5",
+      "format": "Standard",
+      "description": "Two lovers separated by centuries find a way to communicate through a mysterious artifact.",
+      "poster": "images/movies/movie3.png",
+      "banner": "images/banner.png"
+    },
+    {
+      "id": "m4",
+      "title": "The Last Ronin",
+      "genre": "Action / Adventure",
+      "duration": "2h 05m",
+      "rating": "4.7/5",
+      "format": "Dolby Cinema",
+      "description": "A disgraced samurai seeks redemption in a beautifully stylized feudal Japan.",
+      "poster": "images/movies/movie4.png",
+      "banner": "images/banner.png"
+    }
+  ]
+}

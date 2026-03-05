@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offers & Promotions | CineBook</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <style>
+        .offers-section {
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .offer-card {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .offer-img {
+            height: 180px;
+            background: linear-gradient(45deg, var(--primary-red), var(--accent-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .offer-content {
+            padding: 2rem;
+        }
+
+        .promo-code {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(229, 9, 20, 0.1);
+            border: 1px dashed var(--primary-red);
+            border-radius: 4px;
+            color: var(--primary-red);
+            font-weight: 700;
+            margin-top: 1rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-transition">
+        <div class="loader"></div>
+    </div>
+
+    <header class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-red)">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+                Cine<span>Book</span>
+            </a>
+            <button class="mobile-menu-btn"><i>&#9776;</i></button>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="movies.html" class="nav-link">Movies</a>
+                <a href="theatres.html" class="nav-link">Theatres</a>
+                <a href="offers.html" class="nav-link active">Offers</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="offers-section">
+        <div class="container">
+            <h1 class="section-title">Special Offers</h1>
+            <p style="color: var(--text-muted); max-width: 600px;">Save big on your next movie outing with our exclusive
+                partner deals and loyalty discounts.</p>
+
+            <div class="offer-grid">
+                <div class="glass-panel offer-card">
+                    <div class="offer-img">🍿</div>
+                    <div class="offer-content">
+                        <h3>Combo Saver Deal</h3>
+                        <p style="color:var(--text-muted); margin-top: 0.5rem;">Get 20% OFF on Large Popcorn & Soda when
+                            you book 2+ tickets.</p>
+                        <div class="promo-code">COMBO20</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel offer-card">
+                    <div class="offer-img">💳</div>
+                    <div class="offer-content">
+                        <h3>Bank Partner Offer</h3>
+                        <p style="color:var(--text-muted); margin-top: 0.5rem;">Flat $5 OFF for CineBook Credit Card
+                            holders every weekend.</p>
+                        <div class="promo-code">CINEBANK5</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel offer-card">
+                    <div class="offer-img">🎬</div>
+                    <div class="offer-content">
+                        <h3>Student Discount</h3>
+                        <p style="color:var(--text-muted); margin-top: 0.5rem;">15% OFF for all verified students on
+                            weekday morning shows.</p>
+                        <div class="promo-code">STUDENT15</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">CINEBOOK</div>
+            <p class="footer-text">&copy; 2026 CineBook Enterprises. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

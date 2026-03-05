@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | CineBook</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <style>
+        .confirmation-section {
+            padding-top: 120px;
+            padding-bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .success-animation {
+            margin-bottom: 2rem;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .checkmark-circle {
+            width: 80px;
+            height: 80px;
+            background: #4bb543;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3rem;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(75, 181, 67, 0.4);
+        }
+
+        .ticket-card {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            color: #121212;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            animation: fadeInUp 1s ease 0.5s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ticket-header {
+            background: var(--bg-card);
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed #ddd;
+            position: relative;
+        }
+
+        .ticket-header::after,
+        .ticket-header::before {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            width: 30px;
+            height: 30px;
+            background: var(--bg-dark);
+            border-radius: 50%;
+        }
+
+        .ticket-header::before {
+            left: -15px;
+        }
+
+        .ticket-header::after {
+            right: -15px;
+        }
+
+        .ticket-logo {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            color: var(--primary-red);
+            letter-spacing: 2px;
+        }
+
+        .ticket-body {
+            padding: 2.5rem;
+            background: #fff;
+        }
+
+        .ticket-movie-title {
+            font-size: 1.8rem;
+            color: #121212;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .ticket-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .ticket-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.2rem;
+        }
+
+        .ticket-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .ticket-qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 2rem;
+            margin-top: 1rem;
+        }
+
+        .qr-placeholder {
+            width: 120px;
+            height: 120px;
+            background: #eee;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3e%3crect x='3' y='3' width='7' height='7'%3e%3c/rect%3e%3crect x='14' y='3' width='7' height='7'%3e%3c/rect%3e%3crect x='14' y='14' width='7' height='7'%3e%3c/rect%3e%3crect x='3' y='14' width='7' height='7'%3e%3c/rect%3e%3cline x1='7' y1='7' x2='7' y2='7'%3e%3c/line%3e%3cline x1='17' y1='7' x2='17' y2='7'%3e%3c/line%3e%3cline x1='17' y1='17' x2='17' y2='17'%3e%3c/line%3e%3cline x1='7' y1='17' x2='7' y2='17'%3e%3c/line%3e%3c/svg%3e");
+            background-size: 80% 80%;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin-bottom: 1rem;
+        }
+
+        .actions {
+            margin-top: 3rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        @media print {
+
+            .navbar,
+            footer,
+            .actions,
+            .success-animation,
+            .hero {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .ticket-card {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-red)">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="7" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+                Cine<span>Book</span>
+            </a>
+            <button class="mobile-menu-btn"><i>&#9776;</i></button>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="movies.html" class="nav-link">Movies</a>
+                <a href="theatres.html" class="nav-link">Theatres</a>
+                <a href="offers.html" class="nav-link">Offers</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="confirmation-section">
+        <div class="container" style="text-align: center;">
+            <div class="success-animation">
+                <div class="checkmark-circle">&#10003;</div>
+                <h1 style="margin-top: 1.5rem;">Booking Confirmed!</h1>
+                <p style="color: var(--text-muted);">Enjoy your movie experience.</p>
+            </div>
+
+            <div class="ticket-card" id="ticket-content">
+                <div class="ticket-header">
+                    <div class="ticket-logo">CINEBOOK</div>
+                    <div style="font-size: 0.8rem; color: #aaa;">#CB-8829-X</div>
+                </div>
+                <div class="ticket-body">
+                    <h2 class="ticket-movie-title" id="t-movie">Movie Title</h2>
+                    <p style="color: var(--primary-red); font-weight: 600; font-size: 0.9rem;" id="t-theatre">Theatre
+                        Name</p>
+
+                    <div class="ticket-info-grid">
+                        <div>
+                            <p class="ticket-label">Date</p>
+                            <p class="ticket-value" id="t-date">-- --</p>
+                        </div>
+                        <div>
+                            <p class="ticket-label">Time</p>
+                            <p class="ticket-value" id="t-time">-- : --</p>
+                        </div>
+                        <div>
+                            <p class="ticket-label">Seats</p>
+                            <p class="ticket-value" id="t-seats">--</p>
+                        </div>
+                        <div>
+                            <p class="ticket-label">Booking ID</p>
+                            <p class="ticket-value">CB-77A91</p>
+                        </div>
+                    </div>
+
+                    <div class="ticket-qr-section">
+                        <div class="qr-placeholder"></div>
+                        <p style="font-size: 0.7rem; color: #999; text-transform: uppercase;">Scan at Cinema Entry</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-outline" onclick="window.print()">Print Ticket</button>
+                <a href="index.html" class="btn btn-primary" onclick="clearSession()">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">CINEBOOK</div>
+            <p class="footer-text">&copy; 2026 CineBook Enterprises. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const state = getState();
+
+            if (!state.booking.seats.length) {
+                // Should not happen, but for safety
+                // window.location.href = 'index.html';
+            }
+
+            // Populate Ticket
+            document.getElementById('t-movie').textContent = state.booking.movieTitle || 'Movie Title';
+            document.getElementById('t-theatre').textContent = state.booking.theatreName || 'Theatre Name';
+            document.getElementById('t-date').textContent = state.booking.date || 'Date';
+            document.getElementById('t-time').textContent = state.booking.time || 'Time';
+            document.getElementById('t-seats').textContent = state.booking.seats.join(', ') || 'Seats';
+        });
+
+        function clearSession() {
+            // We can clear the booking part of the state
+            updateState('booking', {
+                movieId: null,
+                movieTitle: null,
+                theatreId: null,
+                theatreName: null,
+                date: null,
+                time: null,
+                seats: [],
+                totalPrice: 0
+            });
+        }
+    </script>
+</body>
+
+</html>

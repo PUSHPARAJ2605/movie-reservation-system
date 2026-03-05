@@ -1,0 +1,180 @@
+/* --- Payment Page Styles --- */
+
+.payment-section {
+    padding-top: 120px;
+    padding-bottom: 50px;
+}
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+    align-items: start;
+}
+
+.payment-form-card {
+    padding: 2.5rem;
+}
+
+.order-summary-card {
+    padding: 2rem;
+    position: sticky;
+    top: 100px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.summary-total {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+}
+
+.card-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.card-type-icon {
+    position: absolute;
+    right: 1rem;
+    opacity: 0.5;
+}
+
+.error-message {
+    color: var(--primary-red);
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+.form-group.invalid .form-control {
+    border-color: var(--primary-red);
+}
+
+.form-group.invalid .error-message {
+    display: block;
+}
+
+/* Credit Card Visualization Mockup */
+.payment-card-visual {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, #1e1e1e 0%, #333 100%);
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.payment-card-visual::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(229, 9, 20, 0.1);
+    border-radius: 50%;
+    top: -50px;
+    right: -50px;
+}
+
+.card-chip {
+    width: 40px;
+    height: 30px;
+    background: linear-gradient(135deg, #ffd700 0%, #aa8800 100%);
+    border-radius: 5px;
+}
+
+.card-number-large {
+    font-family: 'Courier New', monospace;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    word-spacing: 5px;
+}
+
+.card-holder-info {
+    display: flex;
+    justify-content: space-between;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Payment Methods Toggle */
+.method-btn {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-subtle);
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    color: var(--text-muted);
+}
+
+.method-btn:hover {
+    border-color: var(--primary-red);
+    background: rgba(229, 9, 20, 0.05);
+}
+
+.method-btn.active {
+    background: var(--primary-red);
+    color: white;
+    border-color: var(--primary-red);
+    box-shadow: var(--shadow-glow-red);
+}
+
+.method-icon {
+    font-size: 1.5rem;
+}
+
+.method-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.payment-view {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary-card {
+        position: static;
+        order: -1;
+    }
+}

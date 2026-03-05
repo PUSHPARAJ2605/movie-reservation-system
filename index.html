@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook | Modern Movie Tickets</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <style>
+        /* Home Page Specific Styles */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding-top: 80px;
+            /* Offset navbar */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.3) 0%, rgba(10, 10, 10, 1) 100%),
+                url('images/banner.png') center/cover no-repeat;
+            z-index: -1;
+            /* Placeholder gradient if image fails */
+            background-color: var(--bg-card);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 1;
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+            line-height: 1.1;
+        }
+
+        .hero-title span {
+            color: var(--primary-red);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .featured-movies {
+            background-color: var(--bg-dark);
+        }
+
+        .movie-scroll-container {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-red) var(--bg-card);
+        }
+
+        /* Hide scrollbar for webkit but keep it functional */
+        .movie-scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .movie-scroll-container::-webkit-scrollbar-track {
+            background: var(--bg-card);
+            border-radius: 4px;
+        }
+
+        .movie-scroll-container::-webkit-scrollbar-thumb {
+            background-color: var(--primary-red);
+            border-radius: 4px;
+        }
+
+        .movie-card-home {
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform var(--transition-normal);
+            box-shadow: var(--shadow-card);
+            background-color: var(--bg-card);
+        }
+
+        .movie-card-home:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(229, 9, 20, 0.4);
+        }
+
+        .movie-poster-home {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+            background-color: #222;
+            /* Placeholder color before image loads */
+        }
+
+        .movie-info-home {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.8) 50%, transparent 100%);
+            transform: translateY(100%);
+            transition: transform var(--transition-normal);
+        }
+
+        .movie-card-home:hover .movie-info-home {
+            transform: translateY(0);
+        }
+
+        /* To constantly show some info, we alter the hover state slightly */
+        .movie-info-persistent {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 4rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(10, 10, 10, 1) 0%, rgba(10, 10, 10, 0.7) 60%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .movie-card-home:hover .movie-info-persistent {
+            opacity: 0;
+        }
+
+
+        .movie-title-home {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .movie-genre-home {
+            color: var(--primary-red);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .movie-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .movie-card-home {
+                flex: 0 0 260px;
+            }
+
+            .movie-poster-home {
+                height: 390px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Overlay Loader -->
+    <div class="page-transition">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-red)">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+                Cine<span>Book</span>
+            </a>
+
+            <button class="mobile-menu-btn">
+                <i>&#9776;</i>
+            </button>
+
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="movies.html" class="nav-link active">Movies</a>
+                <a href="theatres.html" class="nav-link">Theatres</a>
+                <a href="offers.html" class="nav-link">Offers</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1 class="hero-title">Experience Cinema <span>Like Never Before</span></h1>
+                <p class="hero-subtitle">Book tickets for the latest blockbusters in immersive IMAX, 4DX, and Dolby
+                    Cinema formats.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="movies.html" class="btn btn-primary">Now Showing</a>
+                    <a href="#featured" class="btn btn-outline">Coming Soon</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Movies Section -->
+        <section id="featured" class="section featured-movies">
+            <div class="container">
+                <h2 class="section-title">Trending Now</h2>
+
+                <div class="movie-scroll-container" id="featured-movies-container">
+                    <!-- Movies will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">CINEBOOK</div>
+            <p class="footer-text">&copy; 2026 CineBook Enterprises. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Specific logic for Home Page to load featured movies
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('data/movies.json')
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('featured-movies-container');
+                    if (!container) return;
+
+                    data.movies.forEach((movie, index) => {
+                        // For featured, maybe just show first 4
+                        if (index > 3) return;
+
+                        const cardHTML = `
+                            <div class="movie-card-home" onclick="bookMovie('${movie.id}')">
+                                <img src="${movie.poster}" alt="${movie.title}" class="movie-poster-home" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22450%22%20viewBox%3D%220%200%20300%20450%22%3E%3Crect%20fill%3D%22%23222%22%20width%3D%22300%22%20height%3D%22450%22%2F%3E%3Ctext%20fill%3D%22%23a3a3a3%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20text-anchor%3D%22middle%22%20x%3D%22150%22%20y%3D%22225%22%3E${movie.title}%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                                
+                                <div class="movie-info-persistent">
+                                    <h3 class="movie-title-home">${movie.title}</h3>
+                                    <div class="movie-genre-home">${movie.genre}</div>
+                                </div>
+
+                                <div class="movie-info-home">
+                                    <h3 class="movie-title-home">${movie.title}</h3>
+                                    <div class="movie-genre-home">${movie.genre}</div>
+                                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.5rem;">IMDb: <span style="color: var(--accent-gold);">${movie.rating}</span></p>
+                                    <button class="btn btn-primary movie-btn">Book Ticket</button>
+                                </div>
+                            </div>
+                        `;
+                        container.insertAdjacentHTML('beforeend', cardHTML);
+                    });
+                })
+                .catch(error => console.error('Error loading movies:', error));
+        });
+
+        // Quick booking from home
+        function bookMovie(id) {
+            // Update state and redirect
+            updateState('booking', { movieId: null, movieTitle: null }); // Reset previous specific selections if any to avoid confusion, or handle properly in booking page
+            // We just store intent or ID so the booking page knows
+            localStorage.setItem('selectedMovieIntent', id);
+
+            // Trigger transition
+            const transitionEl = document.querySelector('.page-transition');
+            if (transitionEl) {
+                transitionEl.classList.remove('hidden');
+                setTimeout(() => {
+                    window.location.href = 'movies.html';
+                }, 400);
+            }
+        }
+    </script>
+</body>
+
+</html>

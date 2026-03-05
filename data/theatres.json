@@ -1,0 +1,44 @@
+{
+    "theatres": [
+        {
+            "id": "t1",
+            "name": "Cinestar IMAX Central",
+            "location": "Downtown",
+            "showtimes": [
+                "10:00 AM",
+                "01:30 PM",
+                "05:00 PM",
+                "08:45 PM"
+            ]
+        },
+        {
+            "id": "t2",
+            "name": "Galaxy 4DX Arena",
+            "location": "North Mall",
+            "showtimes": [
+                "11:15 AM",
+                "02:45 PM",
+                "06:30 PM",
+                "10:00 PM"
+            ]
+        },
+        {
+            "id": "t3",
+            "name": "Starlight Dolby Cinema",
+            "location": "West End Strip",
+            "showtimes": [
+                "12:00 PM",
+                "04:00 PM",
+                "07:30 PM",
+                "11:00 PM"
+            ]
+        }
+    ],
+    "dates": [
+        "Today, Oct 24",
+        "Tomorrow, Oct 25",
+        "Fri, Oct 26",
+        "Sat, Oct 27",
+        "Sun, Oct 28"
+    ]
+}

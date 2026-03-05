@@ -1,0 +1,153 @@
+/* --- Seat Selection Styles --- */
+
+.seat-selection-section {
+    padding-top: 100px;
+    padding-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cinema-container {
+    perspective: 1000px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.screen {
+    height: 100px;
+    width: 100%;
+    background: linear-gradient(to bottom, rgba(229, 9, 20, 0.4), transparent);
+    margin: 30px 0;
+    transform: rotateX(-45deg);
+    box-shadow: 0 3px 20px rgba(229, 9, 20, 0.5);
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen::after {
+    content: 'SCREEN';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+}
+
+.seats-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.seat {
+    width: 30px;
+    height: 30px;
+    background-color: #444451;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.seat:not(.booked):hover {
+    transform: scale(1.2);
+    background-color: #666;
+}
+
+.seat.selected {
+    background-color: var(--primary-red);
+    box-shadow: 0 0 10px var(--primary-red);
+}
+
+.seat.booked {
+    background-color: #222;
+    cursor: not-allowed;
+    opacity: 0.3;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    gap: 2rem;
+    padding: 1rem;
+    background: var(--bg-card);
+    border-radius: 30px;
+    margin-bottom: 2rem;
+    list-style: none;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend .seat {
+    cursor: default;
+    width: 15px;
+    height: 15px;
+}
+
+.legend .seat:hover {
+    transform: none;
+}
+
+/* Info Panel */
+.booking-info-panel {
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.selected-seats-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.selected-seats-list {
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.total-price-display {
+    text-align: right;
+}
+
+.price-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .seat {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        gap: 5px;
+    }
+
+    .row {
+        gap: 5px;
+    }
+}

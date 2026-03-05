@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Theatres | CineBook</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <style>
+        .theatres-section {
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+
+        .theatre-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .theatre-card {
+            padding: 2rem;
+            transition: all var(--transition-normal);
+        }
+
+        .theatre-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-red);
+        }
+
+        .theatre-icon {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-transition">
+        <div class="loader"></div>
+    </div>
+
+    <header class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-red)">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="2" y1="7" x2="7" y2="7"></line>
+                    <line x1="2" y1="17" x2="7" y2="17"></line>
+                    <line x1="17" y1="17" x2="22" y2="17"></line>
+                    <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+                Cine<span>Book</span>
+            </a>
+            <button class="mobile-menu-btn"><i>&#9776;</i></button>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="movies.html" class="nav-link">Movies</a>
+                <a href="theatres.html" class="nav-link active">Theatres</a>
+                <a href="offers.html" class="nav-link">Offers</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theatres-section">
+        <div class="container">
+            <h1 class="section-title">Our Theatres</h1>
+            <p style="color: var(--text-muted); max-width: 600px;">Explore our world-class cinema locations equipped
+                with the latest projection and sound technology.</p>
+
+            <div id="theatres-list" class="theatre-grid">
+                <!-- Loaded from theatres.json -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">CINEBOOK</div>
+            <p class="footer-text">&copy; 2026 CineBook Enterprises. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('data/theatres.json')
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById('theatres-list');
+                    data.theatres.forEach(t => {
+                        container.innerHTML += `
+                            <div class="glass-panel theatre-card">
+                                <div class="theatre-icon">🏛️</div>
+                                <h3>${t.name}</h3>
+                                <p style="color:var(--text-muted); margin: 0.5rem 0 1.5rem;">${t.location}</p>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                    ${t.showtimes.map(st => `<span style="font-size: 0.75rem; background: var(--bg-dark); padding: 0.3rem 0.6rem; border-radius: 4px; border: 1px solid var(--border-subtle);">${st}</span>`).join('')}
+                                </div>
+                            </div>
+                        `;
+                    });
+                });
+        });
+    </script>
+</body>
+
+</html>
